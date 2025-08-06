@@ -1,0 +1,125 @@
+# Dependencies
+node_modules/
+target/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+.env.test
+.env.local
+.env.production.local
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# Tauri
+src-tauri/target/
+src-tauri/Cargo.lock
+src-tauri/gen/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+/build_logs/
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Championship build artifacts
+championship/scoreboard/metrics/
+championship/game-film/recordings/
+
+# App-specific ignores
+apps/*/dist/
+apps/*/target/
+apps/*/node_modules/
+apps/*/build/
+apps/*/.tauri/
+
+# Shared component builds
+shared/*/dist/
+shared/*/node_modules/
+
+# Infrastructure logs
+infrastructure/logs/
+infrastructure/build_logs/
+
+# Development databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+temp/
+tmp/
+.temp/
+
+# Package manager locks (keep workspace lock, ignore app locks)
+apps/*/package-lock.json
+apps/*/yarn.lock
+shared/*/package-lock.json
+shared/*/yarn.lock
+
+# Certificate and key files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Environment configuration
+.env.*
+!.env.example
+
+# AI model cache
+*.gguf
+*.bin
+models/
+
+# Performance test results
+benchmark_results/
+performance_logs/

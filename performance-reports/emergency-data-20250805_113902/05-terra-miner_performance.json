@@ -1,0 +1,19 @@
+{
+    "app": "05-terra-miner",
+    "timestamp": "2025-08-05T18:44:52Z",
+    "build_time_ms": 98643,
+    "bundle_size_bytes": 596573,
+    "file_count": 4,
+    "typescript_files": 2,
+    "rust_files": 6,
+    "total_lines": 1961,
+    "has_connection_pool": false,
+    "has_prepared_statements": false,
+    "db_operations": 0
+0,
+    "optimization_score": 25,
+    "meets_targets": {
+        "build_time": false,
+        "bundle_size": true
+    }
+}

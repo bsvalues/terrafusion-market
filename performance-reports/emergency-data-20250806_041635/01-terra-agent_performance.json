@@ -1,0 +1,18 @@
+{
+    "app": "01-terra-agent",
+    "timestamp": "2025-08-06T11:16:45Z",
+    "build_time_ms": 10330,
+    "bundle_size_bytes": 153285,
+    "file_count": 6,
+    "typescript_files": 4,
+    "rust_files": 3,
+    "total_lines": 483,
+    "has_connection_pool": false,
+    "has_prepared_statements": false,
+    "db_operations": 13,
+    "optimization_score": 50,
+    "meets_targets": {
+        "build_time": true,
+        "bundle_size": true
+    }
+}

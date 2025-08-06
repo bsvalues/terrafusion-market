@@ -1,0 +1,22 @@
+{
+  "name": "@terrafusion/ipc-protocol",
+  "version": "1.0.0",
+  "description": "TerraFusion Inter-Process Communication Protocol",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rimraf dist"
+  },
+  "keywords": ["ipc", "protocol", "terrafusion", "tauri"],
+  "author": "TerraFusion Championship Team",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "rimraf": "^5.0.5"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^1.5.1"
+  }
+}

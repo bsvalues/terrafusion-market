@@ -1,0 +1,19 @@
+{
+    "app": "06-terra-fusion-sync",
+    "timestamp": "2025-08-05T18:47:02Z",
+    "build_time_ms": 129027,
+    "bundle_size_bytes": 596882,
+    "file_count": 4,
+    "typescript_files": 2,
+    "rust_files": 5,
+    "total_lines": 2103,
+    "has_connection_pool": false,
+    "has_prepared_statements": false,
+    "db_operations": 0
+0,
+    "optimization_score": 25,
+    "meets_targets": {
+        "build_time": false,
+        "bundle_size": true
+    }
+}

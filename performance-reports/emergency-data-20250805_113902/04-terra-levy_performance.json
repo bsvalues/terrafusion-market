@@ -1,0 +1,18 @@
+{
+    "app": "04-terra-levy",
+    "timestamp": "2025-08-05T18:43:13Z",
+    "build_time_ms": 78619,
+    "bundle_size_bytes": 168953,
+    "file_count": 4,
+    "typescript_files": 2,
+    "rust_files": 6,
+    "total_lines": 2327,
+    "has_connection_pool": false,
+    "has_prepared_statements": false,
+    "db_operations": 7,
+    "optimization_score": 25,
+    "meets_targets": {
+        "build_time": false,
+        "bundle_size": true
+    }
+}

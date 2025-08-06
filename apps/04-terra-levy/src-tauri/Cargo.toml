@@ -1,0 +1,50 @@
+resolver = "2"
+[package]
+name = "terra-levy"
+version = "1.5.0"
+description = "TerraLevy - Advanced Tax Calculation & Levy Management System"
+authors = ["TerraFusion Team"]
+license = "MIT"
+repository = "https://github.com/terrafusion/terra-levy"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = [ "window-minimize", "window-hide", "window-start-dragging", "shell-open", "window-close", "window-unminimize", "window-unmaximize", "window-maximize", "window-show", "icon-png", "icon-ico"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "sqlite", "chrono", "uuid"] }
+reqwest = { version = "0.11", features = ["json"] }
+rust_decimal = { version = "1.32", features = ["serde-float"] }
+anyhow = "1.0"
+thiserror = "1.0"
+
+[features]
+# this feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+
+# Tesla Performance Optimization Profile
+[profile.release]
+opt-level = "s"        # Optimize for size and speed
+lto = true            # Link-time optimization
+codegen-units = 1     # Single codegen unit for better optimization
+panic = "abort"       # Smaller binaries
+strip = true          # Strip symbols for smaller size
+debug = false         # No debug info in release
+
+[profile.dev]
+opt-level = 1         # Some optimization in dev builds
+debug = true          # Keep debug info for development
+incremental = true    # Faster incremental builds
+
+# Fast compile profile for development
+[profile.dev.package."*"]
+opt-level = 2         # Optimize dependencies even in dev

@@ -1,0 +1,97 @@
+[package]
+name = "terrafusion-load-testing"
+version = "1.0.0"
+edition = "2021"
+description = "Championship-level load testing framework for TerraFusion ecosystem"
+
+[dependencies]
+# Core dependencies
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Load testing framework
+reqwest = { workspace = true }
+futures = "0.3"
+rayon = "1.7"
+
+# Database testing
+sqlx = { workspace = true }
+rusqlite = { workspace = true }
+
+# Performance monitoring
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+psutil = { workspace = true }
+
+# Time and logging
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Statistics and analysis
+statrs = "0.16"
+hdrhistogram = "7.5"
+
+# System monitoring
+sysinfo = "0.29"
+crossbeam-channel = { workspace = true }
+dashmap = { workspace = true }
+
+# Progress tracking
+indicatif = "0.17"
+
+# Configuration
+config = { workspace = true }
+
+# Random data generation
+fake = { version = "2.8", features = ["derive", "chrono"] }
+rand = "0.8"
+
+# HTTP/WebSocket for real-time testing
+tungstenite = "0.20"
+url = { workspace = true }
+
+# JSON processing
+json = "0.12"
+
+# File operations
+walkdir = { workspace = true }
+dirs = { workspace = true }
+
+# Additional dependencies for comprehensive testing
+parking_lot = "0.12"
+bc = "0.2"
+toml = "0.8"
+serde_yaml = "0.9"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bin]]
+name = "championship_load_test"
+path = "src/bin/championship_load_test.rs"
+
+[[bin]]
+name = "ipc_stress_test"
+path = "src/bin/ipc_stress_test.rs"
+
+[[bin]]
+name = "database_load_test"
+path = "src/bin/database_load_test.rs"
+
+[[bin]]
+name = "memory_stress_test"
+path = "src/bin/memory_stress_test.rs"
+
+[[bin]]
+name = "load_test_orchestrator"
+path = "src/bin/load_test_orchestrator.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

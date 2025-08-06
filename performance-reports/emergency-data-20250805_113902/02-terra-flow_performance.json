@@ -1,0 +1,18 @@
+{
+    "app": "02-terra-flow",
+    "timestamp": "2025-08-05T18:40:34Z",
+    "build_time_ms": 48535,
+    "bundle_size_bytes": 0,
+    "file_count": 0,
+    "typescript_files": 6,
+    "rust_files": 4,
+    "total_lines": 3052,
+    "has_connection_pool": true,
+    "has_prepared_statements": true,
+    "db_operations": 19,
+    "optimization_score": 75,
+    "meets_targets": {
+        "build_time": false,
+        "bundle_size": true
+    }
+}

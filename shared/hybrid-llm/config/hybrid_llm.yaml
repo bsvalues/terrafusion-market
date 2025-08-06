@@ -1,0 +1,290 @@
+# TerraFusion Hybrid LLM Configuration
+# World's first government hybrid LLM system
+
+# Service configuration
+service:
+  name: "TerraFusion Hybrid LLM"
+  version: "1.0.0"
+  environment: "production"
+  log_level: "INFO"
+
+# Model configurations
+models:
+  # Local models (Ollama)
+  ollama:
+    endpoint: "http://localhost:11434"
+    timeout: 30
+    models:
+      llama2:
+        name: "llama2:7b"
+        use_case: "general_queries"
+        memory_mb: 4096
+        recommended_for: ["privacy_sensitive", "simple_queries"]
+      
+      codellama:
+        name: "codellama:7b"
+        use_case: "technical_queries"
+        memory_mb: 4096
+        recommended_for: ["code_analysis", "technical_documentation"]
+      
+      mistral:
+        name: "mistral:7b"
+        use_case: "balanced_performance"
+        memory_mb: 4096
+        recommended_for: ["general_purpose", "fast_responses"]
+  
+  # OpenAI gpt-oss models
+  gpt_oss:
+    model_path: "./models"
+    inference_backend: "vllm"  # Options: vllm, transformers, ollama, triton, metal
+    
+    models:
+      gpt-oss-20b:
+        memory_gb: 40
+        port: 8000
+        recommended_for: ["medium_complexity", "tool_usage", "reasoning"]
+        max_context: 32768
+        
+      gpt-oss-120b:
+        memory_gb: 240
+        port: 8001
+        recommended_for: ["high_complexity", "advanced_reasoning", "complex_analysis"]
+        max_context: 32768
+
+# Query routing configuration
+routing:
+  # Privacy threshold (0.0-1.0)
+  # Queries above this threshold stay on local models
+  privacy_threshold: 0.7
+  
+  # Complexity thresholds for model selection
+  complexity_thresholds:
+    simple: 0.3    # Local models
+    medium: 0.7    # gpt-oss-20b
+    complex: 1.0   # gpt-oss-120b
+  
+  # Default model selections
+  default_models:
+    privacy_sensitive: "ollama-llama2"
+    simple_queries: "ollama-mistral"
+    medium_complexity: "gpt-oss-20b"
+    high_complexity: "gpt-oss-120b"
+    tool_required: "gpt-oss-20b"
+  
+  # Performance preferences
+  performance:
+    prefer_local_for_speed: true
+    max_response_time_seconds: 30
+    enable_caching: true
+    cache_ttl_minutes: 60
+
+# Tool configurations
+tools:
+  browser:
+    enabled: true
+    timeout_seconds: 30
+    max_pages_per_query: 5
+    allowed_domains:
+      - "*.gov"
+      - "*.edu"
+      - "zillow.com"
+      - "realtor.com"
+      - "redfin.com"
+    
+    # Exa search backend (requires EXA_API_KEY environment variable)
+    search_backend: "exa"
+    
+  python:
+    enabled: true
+    timeout_seconds: 60
+    max_memory_mb: 512
+    allowed_packages:
+      - "numpy"
+      - "pandas"
+      - "matplotlib"
+      - "scipy"
+      - "scikit-learn"
+      - "requests"
+    
+    # Docker configuration for sandboxing
+    docker:
+      image: "python:3.10-slim"
+      memory_limit: "512m"
+      cpu_limit: "1.0"
+      network_mode: "none"  # No network access for security
+  
+  county:
+    enabled: true
+    database_path: "./data/benton_county.db"
+    timeout_seconds: 10
+    
+    # Benton County specific data sources
+    data_sources:
+      - "building_codes"
+      - "zoning_regulations"
+      - "property_assessments"
+      - "permit_records"
+      - "market_data"
+
+# Benton County specialization
+benton_county:
+  # Regional factors
+  regions:
+    base:
+      name: "Benton County"
+      factor: 1.0
+      
+    subregions:
+      - name: "Corvallis"
+        factor: 1.05
+        population: 58600
+        median_income: 52000
+        
+      - name: "Albany"
+        factor: 1.02
+        population: 56500
+        median_income: 48000
+        
+      - name: "Philomath"
+        factor: 0.98
+        population: 5500
+        median_income: 45000
+  
+  # Property types and factors
+  property_types:
+    residential:
+      single_family: 1.0
+      multi_family: 1.1
+      townhouse: 1.05
+      condo: 0.95
+      
+    commercial:
+      office: 1.2
+      retail: 1.15
+      warehouse: 0.9
+      industrial: 1.0
+    
+    agricultural:
+      farmland: 0.7
+      orchard: 0.8
+      pasture: 0.6
+  
+  # Building quality classes
+  quality_classes:
+    economy: 0.8
+    standard: 1.0
+    premium: 1.3
+    luxury: 1.6
+
+# Security and privacy settings
+security:
+  # Data classification levels
+  privacy_levels:
+    public: 0.0
+    internal: 0.3
+    confidential: 0.7
+    restricted: 1.0
+  
+  # Privacy keywords that trigger local processing
+  privacy_keywords:
+    - "social security"
+    - "ssn"
+    - "personal information"
+    - "confidential"
+    - "private"
+    - "classified"
+    - "sensitive"
+  
+  # Audit logging
+  audit:
+    enabled: true
+    log_queries: true
+    log_responses: false  # Don't log full responses for privacy
+    log_model_selection: true
+    retention_days: 90
+  
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 60
+    requests_per_hour: 1000
+
+# Monitoring and metrics
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_interval_seconds: 30
+  
+  # Metrics to track
+  metrics:
+    - "query_count"
+    - "model_usage_distribution"
+    - "response_times"
+    - "error_rates"
+    - "privacy_classification_distribution"
+    - "tool_usage_stats"
+  
+  # Alerting thresholds
+  alerts:
+    high_error_rate_threshold: 0.05  # 5%
+    slow_response_threshold_seconds: 10
+    memory_usage_threshold_percent: 80
+
+# Performance optimization
+performance:
+  # Caching
+  cache:
+    enabled: true
+    type: "redis"  # Options: redis, memory, disk
+    host: "localhost"
+    port: 6379
+    ttl_seconds: 3600
+    max_size_mb: 1024
+  
+  # Concurrency
+  concurrency:
+    max_concurrent_queries: 10
+    max_queue_size: 100
+    timeout_seconds: 300
+  
+  # Resource management
+  resources:
+    max_memory_per_model_gb: 32
+    gpu_memory_fraction: 0.8
+    enable_model_offloading: true
+
+# Development and testing
+development:
+  debug_mode: false
+  enable_query_logging: true
+  mock_tools: false
+  test_data_path: "./test_data"
+  
+  # Model testing
+  model_testing:
+    enabled: false
+    benchmark_queries_path: "./benchmarks/queries.yaml"
+    performance_targets:
+      simple_query_max_seconds: 2.0
+      medium_query_max_seconds: 5.0
+      complex_query_max_seconds: 15.0
+
+# Deployment configuration
+deployment:
+  # Docker configuration
+  docker:
+    base_image: "python:3.10-slim"
+    expose_ports: [8080, 9090]
+    health_check_path: "/health"
+    
+  # Kubernetes configuration
+  kubernetes:
+    namespace: "terrafusion"
+    replicas: 2
+    resources:
+      requests:
+        memory: "4Gi"
+        cpu: "2"
+      limits:
+        memory: "32Gi"
+        cpu: "8"

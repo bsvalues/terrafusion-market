@@ -1,0 +1,11 @@
+{
+  "test_date": "2025-08-05T14:30:53Z",
+  "total_apps": 14,
+  "build_success": 9,
+  "build_failed": 5,
+  "success_rate": 64,
+  "results": [
+    "✅ 01-terra-agent: BUILD SUCCESS (10s)",    "❌ 02-terra-flow: BUILD FAILED (18s)",    "✅ 03-web-audit-tracker: BUILD SUCCESS (31s)",    "✅ 04-terra-levy: BUILD SUCCESS (26s)",    "✅ 05-terra-miner: BUILD SUCCESS (32s)",    "✅ 06-terra-fusion-sync: BUILD SUCCESS (31s)",    "✅ 07-gispro: BUILD SUCCESS (21s)",    "❌ 08-costforge-ai: BUILD FAILED (18s)",    "❌ 09-property-workbench: BUILD FAILED (20s)",    "✅ 10-terra-insight: BUILD SUCCESS (18s)",    "✅ 11-terra-fusion-dashboard: BUILD SUCCESS (5s)",    "❌ 12-terra-fusion-assessor: BUILD FAILED (7s)",    "✅ 13-marketplace: BUILD SUCCESS (5s)",    "❌ 14-terra-collections: BUILD FAILED (20s)"
+  ],
+  "recommendation": "Fix failures before proceeding"
+}

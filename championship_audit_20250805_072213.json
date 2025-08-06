@@ -1,0 +1,11 @@
+{
+  "audit_date": "2025-08-05T14:22:13Z",
+  "total_apps": 14,
+  "passed": 0,
+  "failed": 0,
+  "missing": 14,
+  "success_rate": 0,
+  "details": [
+    "🚫 dashboard: NOT FOUND",    "🚫 gis-viewer: NOT FOUND",    "🚫 satellite-monitor: NOT FOUND",    "🚫 resource-manager: NOT FOUND",    "🚫 climate-analytics: NOT FOUND",    "🚫 mission-control: NOT FOUND",    "🚫 data-fusion: NOT FOUND",    "🚫 sensor-integration: NOT FOUND",    "🚫 fleet-tracker: NOT FOUND",    "🚫 weather-station: NOT FOUND",    "🚫 terrain-analysis: NOT FOUND",    "🚫 emergency-response: NOT FOUND",    "🚫 asset-inventory: NOT FOUND",    "🚫 reporting-analytics: NOT FOUND"
+  ]
+}

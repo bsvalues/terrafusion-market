@@ -1,0 +1,18 @@
+{
+    "app": "08-costforge-ai",
+    "timestamp": "2025-08-05T18:50:15Z",
+    "build_time_ms": 15565,
+    "bundle_size_bytes": 1,
+    "file_count": 1,
+    "typescript_files": 61,
+    "rust_files": 9,
+    "total_lines": 18749,
+    "has_connection_pool": true,
+    "has_prepared_statements": true,
+    "db_operations": 6,
+    "optimization_score": 100,
+    "meets_targets": {
+        "build_time": true,
+        "bundle_size": true
+    }
+}

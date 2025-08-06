@@ -1,0 +1,18 @@
+{
+    "app": "03-web-audit-tracker",
+    "timestamp": "2025-08-05T18:41:53Z",
+    "build_time_ms": 78875,
+    "bundle_size_bytes": 172271,
+    "file_count": 3,
+    "typescript_files": 2,
+    "rust_files": 2,
+    "total_lines": 1028,
+    "has_connection_pool": true,
+    "has_prepared_statements": false,
+    "db_operations": 3,
+    "optimization_score": 50,
+    "meets_targets": {
+        "build_time": false,
+        "bundle_size": true
+    }
+}

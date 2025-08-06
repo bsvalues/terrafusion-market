@@ -1,0 +1,18 @@
+{
+    "app": "07-gispro",
+    "timestamp": "2025-08-05T18:49:53Z",
+    "build_time_ms": 169364,
+    "bundle_size_bytes": 161747,
+    "file_count": 3,
+    "typescript_files": 3,
+    "rust_files": 5,
+    "total_lines": 831,
+    "has_connection_pool": true,
+    "has_prepared_statements": true,
+    "db_operations": 6,
+    "optimization_score": 75,
+    "meets_targets": {
+        "build_time": false,
+        "bundle_size": true
+    }
+}

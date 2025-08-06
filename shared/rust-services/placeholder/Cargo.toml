@@ -1,0 +1,75 @@
+[package]
+name = "terrafusion-core"
+version = "1.0.0"
+edition = "2021"
+description = "High-performance shared services core for TerraFusion ecosystem"
+authors = ["TerraFusion Infrastructure Swarm"]
+license = "MIT"
+
+[dependencies]
+# Tesla-grade async runtime
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+
+# Zero-copy serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Memory-safe database operations
+sqlx = { workspace = true }
+
+# Bulletproof error handling
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# High-performance logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Time and UUID
+chrono = { workspace = true }
+uuid = { workspace = true }
+
+# Crypto for secure operations
+ring = { workspace = true }
+
+# High-performance channels
+crossbeam-channel = "0.5"
+dashmap = "5.5"
+
+# Performance monitoring
+metrics = "0.21"
+metrics-exporter-prometheus = "0.12"
+
+# File system operations
+dirs = { workspace = true }
+
+# Async traits
+async-trait = { workspace = true }
+
+# HTTP client
+reqwest = { workspace = true }
+
+# System metrics
+psutil = { workspace = true }
+
+# URL parsing
+url = { workspace = true }
+
+# AI/ML Dependencies - Altman Safety Standards
+ollama-rs = "0.1"
+candle-core = "0.3"
+candle-nn = "0.3"
+candle-transformers = "0.3"
+tokenizers = "0.15"
+hf-hub = "0.3"
+
+# Vector embeddings for semantic search
+faiss = "0.12"
+ndarray = "0.15"
+
+# Privacy-preserving AI (commented out until crate available)
+# differential-privacy = "0.1"
+
+# Explainable AI (commented out until crate available)
+# lime-rs = "0.1"

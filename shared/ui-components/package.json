@@ -1,0 +1,29 @@
+{
+  "name": "@terrafusion/ui-components",
+  "version": "1.0.0",
+  "description": "TerraFusion Shared UI Components",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rimraf dist"
+  },
+  "keywords": ["ui", "components", "react", "terrafusion"],
+  "author": "TerraFusion Championship Team",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "rimraf": "^5.0.5",
+    "@types/react": "^18.2.21"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "lucide-react": "^0.279.0",
+    "clsx": "^2.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

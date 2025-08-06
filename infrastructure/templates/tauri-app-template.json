@@ -1,0 +1,104 @@
+{
+  "name": "TerraFusion Tauri App Template",
+  "version": "1.0.0",
+  "description": "Championship-level template for converting web apps to Tauri desktop apps",
+  "structure": {
+    "src-tauri": {
+      "files": [
+        "Cargo.toml",
+        "tauri.conf.json",
+        "build.rs",
+        "src/main.rs",
+        "src/commands.rs",
+        "src/menu.rs",
+        "src/tray.rs",
+        "src/database.rs",
+        "src/ipc.rs"
+      ]
+    },
+    "src": {
+      "files": [
+        "main.tsx",
+        "App.tsx",
+        "vite-env.d.ts"
+      ],
+      "directories": [
+        "components",
+        "hooks",
+        "utils",
+        "types",
+        "stores",
+        "assets"
+      ]
+    },
+    "public": {
+      "files": [
+        "tauri.svg",
+        "vite.svg"
+      ]
+    }
+  },
+  "dependencies": {
+    "frontend": [
+      "@tauri-apps/api",
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "framer-motion",
+      "zustand",
+      "lucide-react",
+      "tailwindcss"
+    ],
+    "backend": [
+      "tauri",
+      "serde",
+      "serde_json",
+      "tokio",
+      "sqlx",
+      "anyhow",
+      "tracing"
+    ]
+  },
+  "features": {
+    "tauri": [
+      "api-all",
+      "system-tray",
+      "updater",
+      "window-all",
+      "shell-open"
+    ]
+  },
+  "configuration": {
+    "bundle": {
+      "active": true,
+      "targets": ["dmg", "msi", "appimage", "deb"],
+      "identifier": "com.terrafusion.{{app_name}}",
+      "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.icns", "icons/icon.ico"],
+      "resources": [],
+      "externalBin": [],
+      "copyright": "© 2024 TerraFusion. All rights reserved.",
+      "category": "Productivity",
+      "shortDescription": "{{app_description}}",
+      "longDescription": "{{app_long_description}}"
+    },
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: https://asset.localhost"
+    },
+    "windows": [
+      {
+        "fullscreen": false,
+        "resizable": true,
+        "title": "{{app_title}}",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 600
+      }
+    ],
+    "systemTray": {
+      "iconPath": "icons/icon.png",
+      "iconAsTemplate": true,
+      "menuOnLeftClick": false
+    }
+  }
+}
