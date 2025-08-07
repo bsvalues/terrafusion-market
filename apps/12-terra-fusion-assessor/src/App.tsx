@@ -180,31 +180,31 @@ function App() {
   return (
     <div className="assessor-container">
       <header className="assessor-header">
-        <h1>🏛️ TerraFusion Property Assessor</h1>
+        <h1>TerraFusion Property Assessor</h1>
         <div className="nav-tabs">
           <button 
             className={currentView === 'search' ? 'tab-active' : 'tab'} 
             onClick={() => setCurrentView('search')}
           >
-            🔍 Property Search
+            Property Search
           </button>
           <button 
             className={currentView === 'assess' ? 'tab-active' : 'tab'} 
             onClick={() => setCurrentView('assess')}
           >
-            📊 Assessment Tools
+            Assessment Tools
           </button>
           <button 
             className={currentView === 'results' ? 'tab-active' : 'tab'} 
             onClick={() => setCurrentView('results')}
           >
-            📋 Results ({assessmentResults.length})
+            Results ({assessmentResults.length})
           </button>
           <button 
             className={currentView === 'reports' ? 'tab-active' : 'tab'} 
             onClick={() => setCurrentView('reports')}
           >
-            📄 Reports
+            Reports
           </button>
         </div>
       </header>
@@ -213,7 +213,7 @@ function App() {
         {currentView === 'search' && (
           <section className="search-panel">
             <div className="search-controls">
-              <h2>🏠 Property Search</h2>
+              <h2>Property Search</h2>
               <div className="search-bar">
                 <input
                   type="text"
@@ -223,7 +223,7 @@ function App() {
                   className="search-input"
                 />
                 <button onClick={handlePropertySearch} className="search-btn" disabled={loading}>
-                  {loading ? "🔄 Searching..." : "🔍 Search"}
+                  {loading ? "Searching..." : "Search"}
                 </button>
               </div>
             </div>
@@ -264,7 +264,7 @@ function App() {
         {currentView === 'assess' && selectedProperty && (
           <section className="assessment-panel">
             <div className="selected-property">
-              <h2>📊 Assessment Tools - {selectedProperty.address}</h2>
+              <h2>Assessment Tools - {selectedProperty.address}</h2>
               <div className="property-summary">
                 <div className="summary-card">
                   <h4>Property Details</h4>
@@ -285,7 +285,7 @@ function App() {
             </div>
             
             <div className="assessment-methods">
-              <h3>🎯 Assessment Methods</h3>
+              <h3>Assessment Methods</h3>
               <div className="method-grid">
                 <div className="method-card">
                   <h4>Market Value Assessment</h4>
@@ -294,7 +294,7 @@ function App() {
                     className="assess-btn market" 
                     onClick={() => handleAssessmentRequest(selectedProperty, 'market_value', 'comparable_sales')}
                   >
-                    🏘️ Run Market Assessment
+                    Run Market Assessment
                   </button>
                 </div>
                 <div className="method-card">
@@ -304,7 +304,7 @@ function App() {
                     className="assess-btn cost" 
                     onClick={() => handleAssessmentRequest(selectedProperty, 'market_value', 'cost_approach')}
                   >
-                    🏗️ Run Cost Assessment
+                    Run Cost Assessment
                   </button>
                 </div>
                 <div className="method-card">
@@ -314,7 +314,7 @@ function App() {
                     className="assess-btn income" 
                     onClick={() => handleAssessmentRequest(selectedProperty, 'market_value', 'income_approach')}
                   >
-                    💰 Run Income Assessment
+                    Run Income Assessment
                   </button>
                 </div>
                 <div className="method-card">
@@ -324,7 +324,7 @@ function App() {
                     className="assess-btn ai" 
                     onClick={() => handleAssessmentRequest(selectedProperty, 'market_value', 'ai_ml')}
                   >
-                    🤖 Run AI Assessment
+                    Run AI Assessment
                   </button>
                 </div>
               </div>
@@ -334,7 +334,7 @@ function App() {
 
         {currentView === 'results' && (
           <section className="results-panel">
-            <h2>📋 Assessment Results</h2>
+            <h2>Assessment Results</h2>
             <div className="results-grid">
               {assessmentResults.map((result, index) => {
                 const property = properties.find(p => p.id === result.property_id);
@@ -370,9 +370,9 @@ function App() {
                       ))}
                     </div>
                     <div className="result-actions">
-                      <button className="action-btn">📄 View Full Report</button>
+                      <button className="action-btn">View Full Report</button>
                       <button className="action-btn">📧 Email Report</button>
-                      <button className="action-btn">🔄 Re-assess</button>
+                      <button className="action-btn">Re-assess</button>
                     </div>
                   </div>
                 );
@@ -383,12 +383,12 @@ function App() {
 
         {currentView === 'reports' && (
           <section className="reports-panel">
-            <h2>📄 Assessment Reports</h2>
+            <h2>Assessment Reports</h2>
             <div className="reports-controls">
-              <button className="report-btn">📊 Generate Summary Report</button>
+              <button className="report-btn">Generate Summary Report</button>
               <button className="report-btn">📈 Market Trend Report</button>
-              <button className="report-btn">🏘️ Neighborhood Analysis</button>
-              <button className="report-btn">📋 Assessment Queue</button>
+              <button className="report-btn">Neighborhood Analysis</button>
+              <button className="report-btn">Assessment Queue</button>
             </div>
             <div className="reports-list">
               <div className="report-item">
@@ -398,8 +398,8 @@ function App() {
                   <span className="report-date">Generated: Nov 30, 2024</span>
                 </div>
                 <div className="report-actions">
-                  <button className="action-btn">📥 Download PDF</button>
-                  <button className="action-btn">👁️ Preview</button>
+                  <button className="action-btn">Download PDF</button>
+                  <button className="action-btn">Preview</button>
                 </div>
               </div>
               <div className="report-item">
@@ -409,8 +409,8 @@ function App() {
                   <span className="report-date">Generated: Dec 1, 2024</span>
                 </div>
                 <div className="report-actions">
-                  <button className="action-btn">📥 Download PDF</button>
-                  <button className="action-btn">👁️ Preview</button>
+                  <button className="action-btn">Download PDF</button>
+                  <button className="action-btn">Preview</button>
                 </div>
               </div>
             </div>

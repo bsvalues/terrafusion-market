@@ -117,7 +117,7 @@ fi
 
 echo ""
 echo "========================================"
-echo "🔍 VERIFICATION PHASE"
+echo "VERIFICATION PHASE"
 echo "========================================"
 
 # Function to check package availability

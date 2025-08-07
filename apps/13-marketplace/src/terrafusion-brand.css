@@ -2,42 +2,42 @@
 /* Source: terrafusion-brand-vault */
 
 :root {
-  /* TerraFusion Brand Colors */
-  --tf-primary-cyan: #00e5ff;
-  --tf-secondary-blue: #00b8d4;
-  --tf-deep-teal: #006064;
-  --tf-dark-bg: #1a2332;
-  --tf-darker-bg: #0f1a2a;
-  --tf-space-black: #0a0f1c;
+  /* TerraFusion Brand Colors - Official */
+  --tf-primary: #1e3a8a;     /* Deep Blue */
+  --tf-secondary: #10b981;   /* Bright Green */
+  --tf-accent: #3b82f6;      /* Electric Blue */
+  --tf-dark-bg: #1e293b;     /* Card Background */
+  --tf-darker-bg: #0f172a;   /* Dark Navy */
+  --tf-space-black: #020617; /* Deep Space */
   
   /* Core System Colors */
   --background: var(--tf-space-black);
   --foreground: #ffffff;
   --card: var(--tf-dark-bg);
   --card-foreground: #ffffff;
-  --primary: var(--tf-primary-cyan);
-  --primary-foreground: var(--tf-dark-bg);
-  --secondary: var(--tf-secondary-blue);
+  --primary: var(--tf-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tf-secondary);
   --secondary-foreground: #ffffff;
   --muted: var(--tf-darker-bg);
-  --muted-foreground: #8b9dc3;
-  --accent: var(--tf-primary-cyan);
-  --accent-foreground: var(--tf-dark-bg);
-  --border: rgba(0, 229, 255, 0.2);
+  --muted-foreground: #94a3b8;
+  --accent: var(--tf-accent);
+  --accent-foreground: #ffffff;
+  --border: rgba(59, 130, 246, 0.2);
   --input: var(--tf-dark-bg);
-  --ring: var(--tf-primary-cyan);
+  --ring: var(--tf-accent);
   
   /* TerraFusion Brand Gradients */
-  --tf-gradient-primary: linear-gradient(135deg, #00e5ff, #00b8d4);
-  --tf-gradient-cosmic: linear-gradient(135deg, #0a0f1c, #1a2332);
-  --tf-gradient-hero: linear-gradient(135deg, #00e5ff, #006064);
-  --tf-gradient-glow: radial-gradient(circle at center, rgba(0, 229, 255, 0.3), transparent 70%);
+  --tf-gradient-primary: linear-gradient(135deg, var(--tf-primary), var(--tf-accent));
+  --tf-gradient-cosmic: linear-gradient(135deg, var(--tf-space-black), var(--tf-darker-bg));
+  --tf-gradient-hero: linear-gradient(135deg, var(--tf-accent), var(--tf-primary));
+  --tf-gradient-glow: radial-gradient(circle at center, rgba(59, 130, 246, 0.3), transparent 70%);
   
   /* TerraFusion Shadows & Effects */
-  --tf-shadow-cyan: 0 0 40px rgba(0, 229, 255, 0.4);
-  --tf-shadow-glow: 0 0 60px rgba(0, 229, 255, 0.6);
-  --tf-shadow-card: 0 20px 40px rgba(10, 15, 28, 0.8);
-  --tf-shadow-float: 0 25px 50px rgba(0, 229, 255, 0.15);
+  --tf-shadow-primary: 0 0 40px rgba(30, 58, 138, 0.4);
+  --tf-shadow-glow: 0 0 60px rgba(59, 130, 246, 0.6);
+  --tf-shadow-card: 0 20px 40px rgba(2, 6, 23, 0.8);
+  --tf-shadow-float: 0 25px 50px rgba(59, 130, 246, 0.15);
   
   /* Animation Variables */
   --tf-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);

@@ -124,7 +124,7 @@ function App() {
           ))}
           {isLoading && (
             <div className="message assistant">
-              <div className="loading">🤖 Processing your request...</div>
+              <div className="loading">Processing your request...</div>
             </div>
           )}
         </div>

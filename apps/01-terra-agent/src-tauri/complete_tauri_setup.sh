@@ -208,7 +208,7 @@ if [ "$ALL_DEPS_OK" = true ] && [ "$BUILD_SUCCESS" = true ]; then
     echo "🚀 Ready for development and deployment!"
     exit 0
 else
-    echo -e "${RED}⚠️  MISSION INCOMPLETE ⚠️${NC}"
+    echo -e "${RED}MISSION INCOMPLETE${NC}"
     echo ""
     echo "Issues found:"
     [ "$ALL_DEPS_OK" = false ] && echo "❌ Missing system dependencies"

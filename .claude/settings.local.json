@@ -95,7 +95,23 @@
       "Bash(./production-deployment-simulator.sh)",
       "Bash(./production-monitoring.sh:*)",
       "Bash(curl:*)",
-      "Bash(./production-readiness-summary.sh:*)"
+      "Bash(./production-readiness-summary.sh:*)",
+      "Bash(./demo-environment-setup.sh:*)",
+      "Bash(time npm run build)",
+      "Bash(time cargo check)",
+      "Bash(./BUILD_ALL_PRODUCTION.sh:*)",
+      "Bash(./VALIDATE_DEPLOYMENT.sh:*)",
+      "Bash(./test-production-scripts.sh:*)",
+      "Bash(./update-status.sh)",
+      "Bash(-print)",
+      "Bash(./deploy-to-github.sh)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(git remote remove:*)",
+      "Bash(git remote add:*)"
     ],
     "deny": []
   }

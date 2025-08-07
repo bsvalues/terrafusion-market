@@ -135,10 +135,10 @@ async fn restart_all_apps(state: tauri::State<'_, AppState>) -> Result<Vec<Strin
 async fn get_app_logs(app_id: String) -> Result<Vec<String>, String> {
     // In a real implementation, this would read logs from files or database
     let mock_logs = vec![
-        format!("🟢 {}: Application started successfully", app_id),
-        format!("🔵 {}: Health check passed", app_id),
-        format!("📊 {}: Processing request", app_id),
-        format!("✅ {}: Operation completed", app_id),
+        format!("[SUCCESS] {}: Application started successfully", app_id),
+        format!("[INFO] {}: Health check passed", app_id),
+        format!("[INFO] {}: Processing request", app_id),
+        format!("[SUCCESS] {}: Operation completed", app_id),
     ];
     
     Ok(mock_logs)
@@ -155,11 +155,11 @@ async fn main() {
     let app_state = AppState::new();
     
     // Create system tray with enhanced menu
-    let dashboard = CustomMenuItem::new("dashboard".to_string(), "🚀 Open Dashboard");
-    let status = CustomMenuItem::new("status".to_string(), "📊 System Status");
-    let quit = CustomMenuItem::new("quit".to_string(), "❌ Quit");
-    let hide = CustomMenuItem::new("hide".to_string(), "👁️ Hide");
-    let show = CustomMenuItem::new("show".to_string(), "🔍 Show");
+    let dashboard = CustomMenuItem::new("dashboard".to_string(), "Open Dashboard");
+    let status = CustomMenuItem::new("status".to_string(), "System Status");
+    let quit = CustomMenuItem::new("quit".to_string(), "Quit");
+    let hide = CustomMenuItem::new("hide".to_string(), "Hide");
+    let show = CustomMenuItem::new("show".to_string(), "Show");
     
     let tray_menu = SystemTrayMenu::new()
         .add_item(dashboard)

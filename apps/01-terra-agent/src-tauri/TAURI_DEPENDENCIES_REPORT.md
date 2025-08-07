@@ -29,7 +29,7 @@
 
 ---
 
-## 📊 CURRENT DEPENDENCY STATUS
+## CURRENT DEPENDENCY STATUS
 
 ### ✅ WORKING DEPENDENCIES
 
@@ -137,7 +137,7 @@ cargo check
 
 ---
 
-## 💡 TECHNICAL INSIGHTS
+## TECHNICAL INSIGHTS
 
 ### Ubuntu 24.04 Tauri Compatibility
 - Ubuntu 24.04 uses webkit2gtk-4.1 and javascriptcoregtk-4.1 by default

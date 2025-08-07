@@ -96,7 +96,7 @@ function App() {
   return (
     <div className="dashboard-container">
       <header className="dashboard-header">
-        <h1>🚀 TerraFusion Master Control Center</h1>
+        <h1>TerraFusion Master Control Center</h1>
         <div className="system-health">
           <span className="health-indicator" style={{ color: systemHealth > 80 ? '#00ff00' : systemHealth > 60 ? '#ff9500' : '#ff0000' }}>
             System Health: {systemHealth}%
@@ -106,7 +106,7 @@ function App() {
 
       <div className="dashboard-grid">
         <section className="metrics-panel">
-          <h2>🖥️ System Metrics</h2>
+          <h2>System Metrics</h2>
           <div className="metrics-grid">
             <div className="metric-card">
               <div className="metric-label">CPU Usage</div>
@@ -139,7 +139,7 @@ function App() {
         </section>
 
         <section className="apps-panel">
-          <h2>🎯 Application Status ({runningApps}/{totalApps} Running)</h2>
+          <h2>Application Status ({runningApps}/{totalApps} Running)</h2>
           <div className="apps-grid">
             {appStatuses.map(app => (
               <div key={app.id} className={`app-card ${selectedApp === app.id ? 'selected' : ''}`} 
@@ -159,11 +159,11 @@ function App() {
                 <div className="app-actions">
                   {app.status !== 'running' ? (
                     <button className="start-btn" onClick={(e) => { e.stopPropagation(); handleStartApp(app.id); }}>
-                      ▶️ Start
+                      Start
                     </button>
                   ) : (
                     <button className="stop-btn" onClick={(e) => { e.stopPropagation(); handleStopApp(app.id); }}>
-                      ⏹️ Stop
+                      Stop
                     </button>
                   )}
                 </div>
@@ -173,37 +173,37 @@ function App() {
         </section>
 
         <section className="controls-panel">
-          <h2>🎛️ Master Controls</h2>
+          <h2>Master Controls</h2>
           <div className="control-buttons">
             <button className="control-btn start-all" onClick={() => console.log('Start All')}>
-              🚀 Start All Apps
+              Start All Apps
             </button>
             <button className="control-btn stop-all" onClick={() => console.log('Stop All')}>
-              🛑 Stop All Apps
+              Stop All Apps
             </button>
             <button className="control-btn restart-all" onClick={() => console.log('Restart All')}>
-              🔄 Restart All Apps
+              Restart All Apps
             </button>
             <button className="control-btn backup" onClick={() => console.log('Backup')}>
-              💾 Backup System
+              Backup System
             </button>
           </div>
           
           <div className="logs-section">
-            <h3>📋 Recent Activity</h3>
+            <h3>Recent Activity</h3>
             <div className="logs-container">
-              <div className="log-entry">🟢 TerraAgent: Health check passed</div>
-              <div className="log-entry">🟡 PropertyWorkbench: Connection timeout</div>
-              <div className="log-entry">🟢 CostForgeAI: Processing complete</div>
-              <div className="log-entry">🔵 System: Memory optimization completed</div>
-              <div className="log-entry">🟢 TerraMiner: Data sync successful</div>
+              <div className="log-entry">TerraAgent: Health check passed</div>
+              <div className="log-entry">PropertyWorkbench: Connection timeout</div>
+              <div className="log-entry">CostForgeAI: Processing complete</div>
+              <div className="log-entry">System: Memory optimization completed</div>
+              <div className="log-entry">TerraMiner: Data sync successful</div>
             </div>
           </div>
         </section>
 
         {selectedApp && (
           <section className="app-details-panel">
-            <h2>📊 {appStatuses.find(app => app.id === selectedApp)?.name} Details</h2>
+            <h2>{appStatuses.find(app => app.id === selectedApp)?.name} Details</h2>
             <div className="detailed-metrics">
               <div className="detail-card">
                 <h4>Performance Metrics</h4>
@@ -219,9 +219,9 @@ function App() {
               </div>
               <div className="detail-card">
                 <h4>Quick Actions</h4>
-                <button className="action-btn">🔧 Configure</button>
-                <button className="action-btn">📊 View Logs</button>
-                <button className="action-btn">🔄 Restart</button>
+                <button className="action-btn">Configure</button>
+                <button className="action-btn">View Logs</button>
+                <button className="action-btn">Restart</button>
               </div>
             </div>
           </section>
