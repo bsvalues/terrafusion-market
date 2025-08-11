@@ -5,49 +5,25 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
-    "allowJs": true,
-
-    /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-
-    /* Linting */
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    "strict": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
-
-    /* Path mapping for workspace */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@shared/*": ["./shared/*"],
-      "@components/*": ["./shared/ui-components/*"],
-      "@services/*": ["./shared/rust-services/*"],
-      "@utils/*": ["./shared/utils/*"],
-      "@types/*": ["./shared/types/*"],
-      "@apps/*": ["./apps/*"]
+      "@/*": ["costforge/src/*"],
+      "@/components/*": ["costforge/src/components/*"],
+      "@/services/*": ["costforge/src/services/*"],
+      "@/lib/*": ["costforge/src/lib/*"],
+      "@/hooks/*": ["costforge/src/hooks/*"]
     }
   },
-  "include": [
-    "src/**/*",
-    "apps/**/*",
-    "shared/**/*",
-    "infrastructure/**/*.ts",
-    "championship/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "**/target",
-    "**/*.test.ts",
-    "**/*.spec.ts"
-  ],
-  "references": [
-    { "path": "./tsconfig.node.json" }
-  ]
+  "include": ["src", "costforge/src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
 }

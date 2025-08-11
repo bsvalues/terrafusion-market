@@ -1,0 +1,28 @@
+{
+  "deployment": {
+    "timestamp": "2025-08-11T08:22:23-07:00",
+    "version": "1.0.0",
+    "domain": "terrafusionmarket.io",
+    "package": "terrafusion-production-20250811_082223.tar.gz",
+    "backup": "backups/20250811_082221"
+  },
+  "brand": {
+    "primary": "Infrastructure Intelligence, Infinite Scale",
+    "secondary": "Government. Simplified.",
+    "vision": "Government. Transcended.",
+    "motto": "Tactical Municipal Excellence"
+  },
+  "modules": [
+    "Property Assessment",
+    "Tax Management",
+    "GIS Mapping",
+    "Permit Workflow",
+    "Citizen Portal",
+    "Intelligence Reports"
+  ],
+  "metrics": {
+    "file_size": "24K",
+    "deployment_time": "1754925743",
+    "ai_agents": 1008
+  }
+}
